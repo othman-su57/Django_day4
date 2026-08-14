@@ -1,0 +1,45 @@
+{% extends 'student/base.html'%}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'student/css/style.css'%}">
+{% endblock %}
+{%block content%}
+    <img src="{% static 'student/images/user.jpg'%}" alt="">
+     <h1>{{not_sended_key|default:"not sended key"}}</h1>
+    <h1>students count = {{list_of_students|length}} </h1>
+    <table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>
+        Age
+    </th>
+    <th>Actions</th>
+</tr>
+
+
+  
+        {% for student in list_of_students %}
+        <tr>
+            <td>
+                {{student.id}}
+            </td>
+            <td>
+                {{student.name}}
+            </td>
+            <td>
+                {{student.age}}
+            </td>
+            <td>
+                <a href="{% url 'student_with_id' student.id  %}">show</a>
+            </td>
+        </tr>
+
+        {% endfor %}
+    </table>    
+    {%endblock%}
+    {% block sidebar%}
+    <h1>{{count|filesizeformat}}</h1>
+    <h1>price : {{price}}</h1>
+    <h1>price after Shipping : {{price|add:50}}</h1>
+{%endblock%}

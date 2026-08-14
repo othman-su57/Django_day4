@@ -1,0 +1,21 @@
+
+    <!-- student/templates/student/edit.html -->
+    <form method="POST" action="{% url 'edit_with_id' student.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ student.name }}">
+        
+        <label>Age:</label>
+        <input type="number" name="age" value="{{ student.age }}">
+        
+        <label>Current Image:</label>
+        {% if student.img %}
+            <img src="{{ student.img.url }}" width="100">
+        {% endif %}
+        
+        <label>Change Image:</label>
+        <input type="file" name="img">
+        
+        <button type="submit">Save Changes</button>
+    </form>

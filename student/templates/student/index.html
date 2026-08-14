@@ -1,0 +1,15 @@
+{% extends 'student/base.html' %}
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'student/css/style.css' %}">
+{% endblock %}
+{% block sidebar %}
+<div>
+    SIDE BAR
+</div>
+{% endblock %}
+
+{% block content %}
+<h1 style = "color:red" >this is index page from student app </h1>
+<img src="{% static 'student/images/user.jpg' %}" alt="">
+{% endblock %}

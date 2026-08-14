@@ -1,0 +1,44 @@
+{% extends 'student/base.html'%}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'student/css/style.css'%}">
+{% endblock %}
+{%block content%}
+    <table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>
+        Age
+    </th>
+     <th>
+        Image
+    </th>
+    <th>Actions</th>
+</tr>
+
+
+  
+        {% for student in students %}
+        <tr>
+            <td>
+                {{student.id}}
+            </td>
+            <td>
+                {{student.name}}
+            </td>
+            <td>
+                {{student.age}}
+            </td>
+            <td> <img src={{student.img.url}} > </td>
+            <td>
+                <a href="{% url 'student_with_id' student.id  %}">show</a>
+                <a href="{% url 'delete_with_id' student.id  %}">Delete</a>
+                <a href="{% url 'edit_with_id' student.id %}">Edit</a>
+            </td>
+        </tr>
+
+        {% endfor %}
+    </table>    
+    {%endblock%}
+   
